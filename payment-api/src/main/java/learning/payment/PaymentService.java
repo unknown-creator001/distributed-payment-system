@@ -27,9 +27,7 @@ public class PaymentService {
     public Payment get(UUID id){return store.get(id);}
 
     private Payment attempt(Payment payment){
-        if(payment.status()!=Payment.Status.PENDING)return payment; // terminal replay is read-only
-        // The provider is idempotent by UUID; concurrent attempts cannot create two charges.
-        return provider.charge(payment).map(status->store.finish(payment.id(),status))
-                .orElseGet(()->store.get(payment.id())); // unknown stays pending, or another worker finished
+        // TODO: Skip terminal state; reuse provider UUID; preserve PENDING on unknown and finalize known outcomes.
+        throw new UnsupportedOperationException("TODO implementation");
     }
 }

@@ -2,6 +2,10 @@
 
 Project 9 · Learn distributed failure handling, durable idempotency, orchestration, state transitions and reconciliation across two HTTP services. All payments are fictional integer tokens.
 
+## Starter branch
+
+Implement the TODOs in the supplied service or processing classes. Tests compile but intentionally fail until implemented.
+
 ## Learning workflow
 
 The **main** branch contains the tested reference. The **starter** branch contains commented TODOs in key business methods. Read LEARNING.md and API.md before implementing. Make your own branch from starter, work milestone by milestone, and consult main only after attempting the task. Starter tests are expected to fail until implemented.

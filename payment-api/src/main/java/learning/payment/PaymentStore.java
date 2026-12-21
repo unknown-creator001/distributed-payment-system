@@ -17,13 +17,8 @@ public class PaymentStore {
     /** Claim an idempotency key and commit PENDING BEFORE making an external call. */
     @Transactional
     public Payment.Claim claim(String key,Payment.Request request){
-        UUID id=UUID.randomUUID();
-        int inserted=jdbc.update("insert into payments(id,request_key,amount_minor,scenario,status) values (?,?,?,?,'PENDING') on conflict(request_key) do nothing",
-                id,key,request.amountMinor(),request.scenario().name());
-        Payment payment=jdbc.queryForObject("select * from payments where request_key=?",this::map,key);
-        if(payment.amountMinor()!=request.amountMinor()||payment.scenario()!=request.scenario())
-            throw ApiException.conflict("Idempotency key has a different payload.");
-        return new Payment.Claim(payment,inserted==0);
+        // TODO: Atomically claim key; load row; compare payload.
+        throw new UnsupportedOperationException("TODO implementation");
     }
 
     @Transactional(readOnly=true)
@@ -34,9 +29,8 @@ public class PaymentStore {
     /** Compare-and-set: never overwrite a terminal state on a duplicate or delayed reply. */
     @Transactional
     public Payment finish(UUID id,Payment.Status status){
-        if(status==Payment.Status.PENDING)throw new IllegalArgumentException("Expected terminal outcome.");
-        jdbc.update("update payments set status=? where id=? and status='PENDING'",status.name(),id);
-        return require(id);
+        // TODO: Guard terminal transition with conditional UPDATE.
+        throw new UnsupportedOperationException("TODO implementation");
     }
 
     private Payment require(UUID id){
